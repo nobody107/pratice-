@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>My Interactive VR Scene</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.0.0/dist/aframe-extras.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+      <!-- Camera -->
+    <a-entity position="0 1.6 4">
+      <a-camera wasd-controls look-controls></a-camera>
+    </a-entity>
+
+    <!-- Lighting -->
+    <a-light type="ambient" color="#cccccc"></a-light>
+    <a-light type="point" intensity="1" position="2 4 2"></a-light>
+
+    <!-- Floor -->
+    <a-plane rotation="-90 0 0" width="12" height="12" color="#7BC8A4"></a-plane>
+
+    <!-- Walls -->
+    <a-box position="0 2 -6" width="12" height="4" depth="0.2" color="#f0f0f0"></a-box>
+    <a-box position="-6 2 0" width="0.2" height="4" depth="12" color="#f0f0f0"></a-box>
+    <a-box position="6 2 0" width="0.2" height="4" depth="12" color="#f0f0f0"></a-box>
+
+    <!-- Ceiling -->
+    <a-plane position="0 4 0" rotation="90 0 0" width="12" height="12" color="#ffffff"></a-plane>
+      <a-assets>
+        <a-asset-item id="myModel" src="world.glb"></a-asset-item>
+        <a-asset-item id="sky-360" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/city.jpg"></a-asset-item>
+      </a-assets>
+      <a-sky src="#sky-360"></a-sky>
+      <a-text 
+    value="Welcome to Mock Interview!\nTell me about yourself."
+    position="-1.555 0.565 0.05"
+    color="black"
+    width="2">
+  </a-text>
+  <a-text
+  value="Good morning"
+position="-0.083 0.579 0.696"
+color="black"
+width="2">
+</a-text>
+      <a-entity id="rig" movement-controls="fly: false; speed: 0.3">
+        <a-entity camera position="0 1.6 0" look-controls></a-entity>
+        
+        <a-entity oculus-touch-controls="hand: left"></a-entity>
+        <a-entity oculus-touch-controls="hand: right"></a-entity>
+      </a-entity>
+
+      <a-entity
+        gltf-model="#myModel"
+        position="0 0 0"
+        scale="15 15 15"
+        rotation="0 0 0">
+      </a-entity>
+       
+      <a-plane position="0 0 0" rotation="-90 0 0" width="20" height="20" color="#7BC8A4"></a-plane>
+      <a-sky color="#ECECEC"></a-sky>
+
+
+    </a-scene>
+  </body>
+</html>
